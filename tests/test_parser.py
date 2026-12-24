@@ -12,3 +12,9 @@ def test_page_number_is_preserved():
 def test_empty_text_is_valid():
     practice = analyze_text("")
     assert practice.activities == []
+
+def test_page_break_keeps_continuation_without_marker():
+    practice = analyze_text("[PÁGINA 1]\n1. Configure\n[PÁGINA 2]\ndos VLAN.\n2. Verifique la conexión.")
+    assert [(a.page, a.text) for a in practice.activities] == [
+        (1, "Configure dos VLAN."), (2, "Verifique la conexión.")
+    ]

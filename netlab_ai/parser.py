@@ -9,7 +9,8 @@ def analyze_text(text: str, source_file: str = "practica") -> Practice:
     activities: list[Activity] = []
     seen: set[tuple[str, str]] = set()
     for match in QUESTION_RE.finditer(text):
-        body = " ".join(match.group(2).split())
+        content = re.sub(r"(?im)^\s*\[PÁGINA \d+\]\s*$", " ", match.group(2))
+        body = " ".join(content.split())
         kind = "pregunta" if re.search(r"(?i)\?|\b(qué|que|cuál|cómo|por qué|defina|explique|mencione)\b", body) else "instrucción"
         key = (kind, body.casefold())
         if body and key not in seen:
